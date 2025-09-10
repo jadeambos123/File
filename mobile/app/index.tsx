@@ -1,75 +1,101 @@
-import React from 'react';
-import { View, Text, TextInput, TouchableOpacity, StyleSheet, Image } from 'react-native';
 import { useRouter } from 'expo-router';
+import React from 'react';
+import {
+  Image,
+  SafeAreaView,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View
+} from 'react-native';
 
 import logo from '../assets/images/logo-1.png';
 
-const Index = () => {
+const Login = () => {
   const router = useRouter();
 
   return (
-    <View style={styles.container}>
-      {/* Logo */}
-      <Image source={logo} style={styles.logo} />
+    <SafeAreaView style={styles.safeArea}>
+      <ScrollView contentContainerStyle={styles.scrollContainer} keyboardShouldPersistTaps="handled">
 
-      {/* Title */}
-      <Text style={styles.title}>ByaheBuddy</Text>
+        {/* Logo and Title */}
+        <View style={styles.header}>
+          <Image source={logo} style={styles.logo} />
+          <Text style={styles.title}>ByaheBuddy</Text>
+        </View>
 
-      {/* Email Input */}
-      <TextInput
-        placeholder="Email"
-        placeholderTextColor="#888"
-        style={styles.input}
-        keyboardType="email-address"
-      />
+        {/* Input Fields */}
+        <View style={styles.form}>
+          <TextInput
+            placeholder="Email"
+            placeholderTextColor="#888"
+            style={styles.input}
+            keyboardType="email-address"
+            autoCapitalize="none"
+          />
+          <TextInput
+            placeholder="Password"
+            placeholderTextColor="#888"
+            style={styles.input}
+            secureTextEntry
+            autoCapitalize="none"
+          />
+        </View>
 
-      {/* Password Input */}
-      <TextInput
-        placeholder="Password"
-        placeholderTextColor="#888"
-        style={styles.input}
-        secureTextEntry
-      />
+        {/* Buttons */}
+        <View style={styles.actions}>
+          <TouchableOpacity
+            style={styles.loginButton}
+            onPress={() => router.push('dashboard')}
+          >
+            <Text style={styles.loginText}>Login</Text>
+          </TouchableOpacity>
 
-      {/* Login Button */}
-      <TouchableOpacity style={styles.loginButton}>
-        <Text style={styles.loginText}>Login</Text>
-      </TouchableOpacity>
+          <Text style={styles.signupText}>
+            No account?{' '}
+            <Text
+              style={styles.signupLink}
+              onPress={() => router.push('signup')}
+            >
+              Sign up
+            </Text>
+          </Text>
+        </View>
 
-      {/* Sign up link */}
-      <Text style={styles.signupText}>
-        No account?{' '}
-        <Text
-          style={styles.signupLink}
-          onPress={() => router.push('/signup')} // Navigate to signup page
-        >
-          Sign up
-        </Text>
-      </Text>
-    </View>
+      </ScrollView>
+    </SafeAreaView>
   );
 };
 
 const styles = StyleSheet.create({
-  container: {
+  safeArea: {
     flex: 1,
     backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
+  },
+  scrollContainer: {
+    flexGrow: 1,
     paddingHorizontal: 20,
+    justifyContent: 'center',
+  },
+  header: {
+    alignItems: 'center',
+    marginBottom: 30,
   },
   logo: {
     width: 150,
     height: 150,
-    marginBottom: 20,
+    marginBottom: 10,
   },
   title: {
     fontSize: 28,
     fontWeight: 'bold',
-    marginBottom: 30,
+  },
+  form: {
+    marginBottom: 20,
   },
   input: {
-    width: '100%',
     height: 50,
     backgroundColor: '#ddd',
     borderRadius: 8,
@@ -78,12 +104,15 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: '#000',
   },
+  actions: {
+    alignItems: 'center',
+  },
   loginButton: {
     backgroundColor: '#3498db',
     paddingVertical: 15,
     width: '100%',
     borderRadius: 8,
-    marginBottom: 20,
+    marginBottom: 15,
     alignItems: 'center',
   },
   loginText: {
@@ -101,4 +130,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default Index;
+export default Login;
